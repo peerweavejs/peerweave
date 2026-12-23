@@ -210,3 +210,6 @@ is 18,688 gzip bytes. No test, assertion or deadline changed. The updated CI wor
 Five cases were added. Four failed first for the expected reason; the fifth guards the existing
 behavior that signals reach the peer during capture when nothing is buffered. The full gate passed with 143 coverage cases, 18
 native contracts and nine demo cases across three engines, TURN and all mutations.
+
+The relay's memory of 64 past sessions per member now has its own case. It fails if the limit is
+63 or 65, or if the newest session is forgotten instead of the oldest.
