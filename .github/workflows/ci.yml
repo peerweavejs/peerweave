@@ -10,7 +10,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -19,6 +19,18 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      # The Ubuntu mirror is sometimes too slow to fetch the browsers' system packages in time.
+      - name: Keep downloaded Ubuntu packages
+        run: |
+          mkdir -p ~/.cache/apt-archives/partial
+          printf '%s\n' "Dir::Cache::archives \"$HOME/.cache/apt-archives\";" 'APT::Keep-Downloaded-Packages "true";' |
+            sudo tee /etc/apt/apt.conf.d/zz-ci-archives
+      - name: Reuse Ubuntu packages from earlier runs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/apt-archives/*.deb
+          key: apt-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: apt-${{ runner.os }}-
       - name: Install browser engines
         run: pnpm exec playwright install --with-deps chromium firefox webkit
       - name: Start headless audio service
@@ -26,6 +38,8 @@ jobs:
           sudo apt-get install -y pulseaudio pulseaudio-utils
           pulseaudio --start --exit-idle-time=-1
           pactl info
+      - name: Drop outdated Ubuntu packages
+        run: sudo apt-get autoclean
       - name: Verify workspace
         run: pnpm check
       - name: Verify controlled TURN paths
