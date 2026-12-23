@@ -1,3 +1,4 @@
+import { PeerError } from "@peerweave/peer";
 import { expect, it } from "vitest";
 import { createCall } from "../src/index.js";
 import { captureFixture, FakePeer } from "./fakes.js";
@@ -401,9 +402,10 @@ it("terminates on asynchronous peer failure and bounds unstarted signal queues",
   const errors: unknown[] = [];
   call.on("error", (e) => errors.push(e));
   for (const fn of [...peer.listeners.error])
-    fn(Object.assign(new Error("UI"), { code: "LISTENER_FAILED" }));
+    fn(new PeerError("LISTENER_FAILED", "track", new Error("UI")));
   expect(call.getState().phase).toBe("connecting");
-  for (const fn of [...peer.listeners.error]) fn(new Error("Network"));
+  for (const fn of [...peer.listeners.error])
+    fn(new PeerError("SIGNALING_FAILED", "sendSignal", new Error("Network")));
   expect(call.getState().phase).toBe("failed");
   expect(errors).toHaveLength(2);
   expect(peer.closes).toBe(1);

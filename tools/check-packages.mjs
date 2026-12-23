@@ -109,15 +109,16 @@ try {
   writeFileSync(
     resolve(fixture, "consumer.ts"),
     [
-      'import { parseSignal, type SignalMessage } from "@peerweave/peer";',
+      'import { createPeer, parseSignal, type PeerErrorCode, type SignalMessage } from "@peerweave/peer";',
       'import { captureMedia, type MediaCapture } from "@peerweave/media";',
       'import {createCall, type CallPhase } from "@peerweave/call";',
       'const message: SignalMessage = parseSignal({version: 1, sessionId: "fixture", kind: "candidate", candidate: null});',
       'const phase: CallPhase = "idle";',
+      'function watch(options: Parameters<typeof createPeer>[0]) { createPeer(options).on("error", error => { const code: PeerErrorCode = error.code; void code; }); }',
       "function dispose(capture: MediaCapture) { capture.dispose(); }",
       'import {createSignalingChannel} from "@peerweave/signaling-websocket";',
       'const call=createCall({sessionId:"fixture",polite:true,sendSignal:async signal=>{void signal;}});call.subscribe(state=>{const phase:CallPhase=state.phase;void phase;});call.dispose();',
-      "void message; void phase; void dispose;void captureMedia;void createSignalingChannel;",
+      "void message; void phase; void watch; void dispose;void captureMedia;void createSignalingChannel;",
     ].join("\n"),
   );
   writeFileSync(

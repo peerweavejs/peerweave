@@ -37,6 +37,8 @@ views of the handle; keep ownership until disposal. If another layer takes owner
 handle, that layer is responsible for disposing it.
 
 Failures use `MediaError` with `code`, `operation` and the original `cause`. Native permission
-errors such as `NotAllowedError` remain accessible through the cause. Imports are inert; browser
+errors such as `NotAllowedError` remain accessible through the cause. The code is `UNAVAILABLE` when
+the browser lacks the feature, such as screen capture on a phone, and `ACQUISITION_FAILED` when the
+request was declined or failed. Imports are inert; browser
 APIs are looked up only when invoked. `CaptureOptions.platform` is an optional `MediaPlatform`
 port for controlled acquisition environments; it must return actual native streams in production.
