@@ -138,6 +138,51 @@ it("discards signals that cross a peer's departure but still rejects sessions ne
     await server.close();
   }
 });
+it("remembers only the 64 most recent sessions a member held", async () => {
+  const server = await createSignalingServer({ port: 0 });
+  const a = client(server.url);
+  const arrival = (kind: string) =>
+    new Promise<{ sessionId: string }>((resolve) => {
+      a.socket.on("message", function listen(data) {
+        const message = JSON.parse(data.toString());
+        if (message.kind !== kind) return;
+        a.socket.off("message", listen);
+        resolve(message);
+      });
+    });
+  const signal = (sessionId: string | undefined) =>
+    a.socket.send(JSON.stringify({ kind: "signal", sessionId, payload: "late" }));
+  try {
+    await a.open();
+    a.socket.send(JSON.stringify({ kind: "join", room: "churn" }));
+    await a.next("waiting");
+    const sessions: string[] = [];
+    for (let departure = 0; departure < 65; departure++) {
+      const partner = client(server.url);
+      await partner.open();
+      const ready = arrival("ready"),
+        left = arrival("peer-left");
+      partner.socket.send(JSON.stringify({ kind: "join", room: "churn" }));
+      sessions.push((await ready).sessionId);
+      partner.socket.close();
+      await left;
+    }
+    const [oldest, ...remembered] = sessions;
+    a.messages.length = 0;
+    for (const sessionId of remembered) signal(sessionId);
+    a.socket.send("{");
+    signal(oldest);
+    // Replies are ordered: silence before the malformed frame shows the other 64 were discarded.
+    await expect.poll(() => a.messages).toContainEqual({ kind: "error", code: "SESSION_MISMATCH" });
+    expect(a.messages).toEqual([
+      { kind: "error", code: "INVALID_MESSAGE" },
+      { kind: "error", code: "SESSION_MISMATCH" },
+    ]);
+  } finally {
+    a.socket.close();
+    await server.close();
+  }
+});
 it("provides metadata-only health and rejects unauthorized browser origins", async () => {
   const server = await createSignalingServer({ port: 0 });
   try {
