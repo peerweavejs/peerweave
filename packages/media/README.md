@@ -1,7 +1,14 @@
 # @peerweave/media
 
 Independent camera, microphone and screen capture handles. No runtime dependencies and no
-connection or calling layer is required. ESM with TypeScript declarations; unpublished preview.
+connection or calling layer is required. ESM with TypeScript declarations.
+
+```sh
+npm install @peerweave/media
+```
+
+Preview release: a 0.x minor version may change the API. Tested with automated browsers, not yet on
+real iPhone or Mac Safari.
 
 ```ts
 import { captureMedia, captureScreen, enumerateDevices } from '@peerweave/media';

@@ -1,7 +1,14 @@
 # @peerweave/signaling-websocket
 
 Optional native WebSocket transport for the Peerweave reference relay. No runtime dependencies;
-it can carry any JSON payload and does not depend on peer/media/call. Unpublished preview.
+it can carry any JSON payload and does not depend on peer/media/call.
+
+```sh
+npm install @peerweave/signaling-websocket
+```
+
+Preview release: a 0.x minor version may change the API. Tested with automated browsers, not yet on
+real iPhone or Mac Safari.
 
 ```ts
 import { createSignalingChannel } from '@peerweave/signaling-websocket';

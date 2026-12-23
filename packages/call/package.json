@@ -1,7 +1,6 @@
 {
   "name": "@peerweave/call",
   "version": "0.1.0",
-  "private": true,
   "description": "Managed one-to-one sessions composed from Peerweave peer and media packages.",
   "type": "module",
   "license": "MIT",

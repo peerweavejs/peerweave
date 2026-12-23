@@ -1,7 +1,6 @@
 {
   "name": "@peerweave/media",
   "version": "0.1.0",
-  "private": true,
   "description": "Browser media capture with explicit track ownership and disposal.",
   "type": "module",
   "license": "MIT",

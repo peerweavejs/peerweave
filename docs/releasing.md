@@ -1,7 +1,7 @@
 # Release procedure
 
-Status: implementation and local artifact checks are available. All package manifests remain
-private. Registry publication is a separate, explicitly authorized action.
+Status: the owner authorized publishing 0.1.0 on 2026-12-23, before the
+[real-device and network checks](device-checks.md). Each later publication needs its own approval.
 
 ## Preparation
 
@@ -14,11 +14,15 @@ private. Registry publication is a separate, explicitly authorized action.
    `pnpm release:version` applies release intents and generates changelog entries. Review its diff.
 4. Run `pnpm pack:release` and inspect `.artifacts/packages`. Package licenses, READMEs,
    declarations, JS/source maps and changelogs are included; tests and apps are excluded.
-5. After publication is authorized, remove `private` from the four library manifests and replace
-   the "unpublished preview" wording with install commands in the root and package READMEs. Keep the
-   workspace and apps private.
-6. Publish peer, media and signaling-websocket before call, using pnpm. Each manifest already sets
-   public access, which a scoped package needs.
+5. After publication is authorized and CI has passed, publish the inspected archives. Order matters,
+   because call depends on peer and media. Keep the workspace and apps private.
+
+   ```sh
+   cd .artifacts/packages
+   for name in peer media signaling-websocket call; do
+     npm publish "./peerweave-$name-0.1.0.tgz" --access public || break
+   done
+   ```
 
 No publish script or credential configuration is checked in. Package versions can evolve independently; call receives
 compatible internal dependency updates through Changesets.
@@ -32,7 +36,7 @@ import; no CommonJS build is promised. Node 24 is the development/tooling runtim
 WebRTC runtime. Library imports work in Node without touching browser resources.
 
 Chromium, Firefox and WebKit are tested with the pinned Playwright builds on Linux. The WebKit
-engine test is not a claim about actual iPhone/macOS Safari hardware. Before the first publication,
+engine test is not a claim about actual iPhone/macOS Safari hardware. Still to do:
 record actual device/browser versions for camera/microphone permissions, screen picker, autoplay,
 audio output, capture ending, backgrounding, device unplug and repeated new sessions. Also record
 a call between separate networks, including restricted enterprise/mobile networks and TURN/TLS.
