@@ -41,8 +41,8 @@ mechanisms behind small APIs while leaving rendering, identity, rooms and infras
 The packages are implemented previews and **remain private and unpublished on npm**. Package
 READMEs describe their APIs; use local packed artifacts until a reviewed release is available.
 The [deployment example](https://github.com/peerweavejs/peerweave-deployment-example) demonstrates
-consumption of those artifacts without source aliases. Source publication does not establish
-npm-scope ownership or complete the [release criteria](docs/releasing.md).
+consumption of those artifacts without source aliases. The remaining [release criteria](docs/releasing.md)
+are the [real-device and network checks](docs/device-checks.md).
 
 ## Quick start
 

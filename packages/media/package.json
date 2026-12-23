@@ -5,6 +5,9 @@
   "description": "Browser media capture with explicit track ownership and disposal.",
   "type": "module",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
   "files": [
     "dist",

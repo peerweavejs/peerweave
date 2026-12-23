@@ -5,24 +5,28 @@ private. Registry publication is a separate, explicitly authorized action.
 
 ## Preparation
 
-1. Claim/verify the `@peerweave` npm scope and final registry metadata. Repository metadata uses
-   `peerweavejs/peerweave`; the GitHub organization does not establish npm-scope ownership.
-2. Run `pnpm check`, `pnpm test:turn`, `pnpm test:mutations`, and the real-device checks below.
-3. Review `pnpm release:status`. Changesets propagate compatible workspace dependency versions;
+1. Log in to npm with the account that owns the `@peerweave` scope. The GitHub organization is
+   `peerweavejs`, so the two names differ.
+2. Run `pnpm check`, `pnpm test:turn`, `pnpm test:mutations`, and the
+   [real-device and network checks](device-checks.md).
+3. The first release is 0.1.0, as already set in each manifest and changelog, and needs no version
+   step. For later releases, review `pnpm release:status`. Changesets propagate compatible workspace dependency versions;
    `pnpm release:version` applies release intents and generates changelog entries. Review its diff.
 4. Run `pnpm pack:release` and inspect `.artifacts/packages`. Package licenses, READMEs,
    declarations, JS/source maps and changelogs are included; tests and apps are excluded.
-5. Review the API and publish metadata, then change library privacy only after scope ownership
-   and publication authorization. Keep the workspace/apps private. Publish dependency packages
-   before call, using pnpm and registry provenance in the release environment.
+5. After publication is authorized, remove `private` from the four library manifests and replace
+   the "unpublished preview" wording with install commands in the root and package READMEs. Keep the
+   workspace and apps private.
+6. Publish peer, media and signaling-websocket before call, using pnpm. Each manifest already sets
+   public access, which a scoped package needs.
 
-No publish script or credential configuration is checked in. The current first-release intent
-is a minor version for each package. Package versions can evolve independently; call receives
+No publish script or credential configuration is checked in. Package versions can evolve independently; call receives
 compatible internal dependency updates through Changesets.
 
 ## Supported targets
 
-The verified preview uses ESM, modern browser DOM APIs and TypeScript 7 consumer compilation.
+The verified preview uses ESM, modern browser DOM APIs and TypeScript 7 consumer compilation. The
+declarations and README examples also compiled with TypeScript 5.4, 5.9 and 6.0 on 2026-12-23.
 Packed artifacts pass NodeNext ESM and bundler resolution analysis. CommonJS callers use dynamic
 import; no CommonJS build is promised. Node 24 is the development/tooling runtime, not a native
 WebRTC runtime. Library imports work in Node without touching browser resources.

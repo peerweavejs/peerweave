@@ -5,6 +5,9 @@
   "description": "Optional ordered WebSocket signaling for the Peerweave reference protocol.",
   "type": "module",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
   "files": [
     "dist",
