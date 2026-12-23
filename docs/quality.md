@@ -180,3 +180,33 @@ tests were skipped or relaxed. See the [decision and evidence](exec-plans/comple
 Frozen installations passed in both repositories. The retained UDP/TCP relay-only data and ICE
 restart checks passed. All three existing critical behavior mutations were detected and restored,
 followed by 128 passing Node library/relay cases.
+
+## Dependency refresh (2026-12-23)
+
+All direct dependencies, pnpm 12.30.1, the CI Node 24.24.0 pin, two GitHub Actions and the Coturn
+4.19.2-r0 test image were updated. `pnpm audit` went from five advisories (one critical in Vite,
+one high in ws) to none. Versions follow a three-day minimum release age, so the 1.64.1 Playwright
+exclusions were removed and Vite 8.4.5 and Biome 2.6.12 were left for a later update.
+
+Before and after the update, 138 coverage cases passed with overall totals unchanged. Afterward,
+18 native contracts and nine demo cases passed across the three engines on Node 24.24.0, along with
+types, lint, packed consumers, size budgets, UDP/TCP TURN and all three mutations. The call bundle
+is 18,688 gzip bytes. No test, assertion or deadline changed. The updated CI workflow has not run.
+
+- Biome 2.6 formats Markdown by default. That formatter is disabled to preserve authored documents.
+- WebKit advertises mDNS `.local` host candidates. Its native contracts need a running Avahi daemon;
+  without one, ICE stays `new` and four contracts time out, with old and new dependencies alike.
+
+## Signaling fixes and review follow-up (2026-12-23)
+
+- The relay rejected a signal that crossed its peer's departure, which closed the remaining
+  channel. It now discards signals for sessions the sender held. The survivor of a forced race
+  returned to `waiting` in 40 of 40 runs, previously none.
+- Signals received during capture or replay could overtake ones buffered before `start()`. They
+  are now applied in arrival order. See the [signaling contract](design/001-signaling.md).
+- Tunnel hostnames moved from source to `PEERWEAVE_ALLOWED_HOSTS`. Dependabot proposes weekly
+  updates, and completed plans 002–006 moved out of the active directory.
+
+Five cases were added. Four failed first for the expected reason; the fifth guards the existing
+behavior that signals reach the peer during capture when nothing is buffered. The full gate passed with 143 coverage cases, 18
+native contracts and nine demo cases across three engines, TURN and all mutations.

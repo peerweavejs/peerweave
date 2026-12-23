@@ -46,7 +46,8 @@ decodes JSON before passing the result to it.
 
 Call adds `{version:1,sessionId,kind:"hangup"}`. Local disposal does not send it; hangup does.
 Pairing, invitations and authentication are application responsibilities. Signals before start
-are bounded and buffered. Ended calls accept repeated matching hangup idempotently.
+are bounded, buffered and applied in arrival order: later signals queue behind them until capture
+and replay finish. With nothing buffered, signals reach the peer during capture. Ended calls accept repeated matching hangup idempotently.
 
 The private demo adds an application message `{version:1,sessionId,kind:"demo-ready"}`.
 Each participant sends it only after pressing Start and completing local capture, or selecting
@@ -59,4 +60,8 @@ creates a fresh readiness gate. This invitation behavior leaves the npm API unch
 
 The optional adapter implements the [reference WebSocket protocol](../../packages/signaling-websocket/README.md).
 The server caps rooms at two members and clients at 100, checks origins, limits frames to 64 KiB,
-rejects stale sessions and assigns a fresh ID on every re-pairing. It does not authenticate users.
+rejects unknown sessions and assigns a fresh ID on every re-pairing. It does not authenticate users.
+
+A signal can cross its peer's departure in flight, before the sender sees `peer-left`. The relay
+remembers up to 64 sessions each member has held and silently discards signals for them. It never
+delivers them, and a session the member never held still fails with `SESSION_MISMATCH`.

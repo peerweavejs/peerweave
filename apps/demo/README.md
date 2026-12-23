@@ -44,10 +44,11 @@ preflight and support invitations belong to the
 for concurrent worktrees. Vite forwards `/signaling` to the loopback reference relay. HTTP pages
 use WS; HTTPS pages use WSS automatically.
 
-For a Cloudflare Tunnel, route a hostname to `http://127.0.0.1:5173`, add its exact hostname to
-`server.allowedHosts` in [vite.config.ts](vite.config.ts), and restart with the exact page Origin:
+For a Cloudflare Tunnel, route a hostname to `http://127.0.0.1:5173`, then restart with its exact
+hostname in `PEERWEAVE_ALLOWED_HOSTS` (comma-separated) and the exact page Origin:
 
 ```sh
+PEERWEAVE_ALLOWED_HOSTS='demo.example.com' \
 PEERWEAVE_ALLOWED_ORIGINS='https://demo.example.com,http://127.0.0.1:5173,http://localhost:5173' pnpm dev
 # In a second terminal:
 cloudflared tunnel --url http://127.0.0.1:5173

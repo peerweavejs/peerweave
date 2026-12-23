@@ -249,7 +249,11 @@ export function createCall(options: CallOptions): Call {
             if (track.kind === "video") videoSender = sender;
           }
         }
-        for (const signal of pending.splice(0)) await peer.receiveSignal(signal);
+        // Dequeue only once applied, so signals arriving during replay stay behind earlier ones.
+        while (pending.length > 0) {
+          await peer.receiveSignal(pending[0]);
+          pending.shift();
+        }
         if (terminal()) throw new CallError("CLOSED", "start");
         lifecycle.send({ type: "READY" });
         cancelInitial = schedule(() => {
@@ -304,7 +308,7 @@ export function createCall(options: CallOptions): Call {
         return;
       }
       if (terminal()) throw new CallError("CLOSED", "receiveSignal");
-      if (!peer) {
+      if (!peer || pending.length > 0) {
         if (pending.length >= 256) throw new CallError("BUFFER_LIMIT", "receiveSignal");
         pending.push(signal);
         return;

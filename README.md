@@ -85,6 +85,7 @@ signaling delivery. [Architecture and ownership](ARCHITECTURE.md) explains the f
 | --- | --- | --- |
 | `PEERWEAVE_PORT` | `8787` | Local reference signaling port |
 | `PEERWEAVE_DEMO_PORT` | `5173` | Vite example port |
+| `PEERWEAVE_ALLOWED_HOSTS` | None | Optional comma-separated tunnel hostnames Vite may serve |
 | `PEERWEAVE_ALLOWED_ORIGINS` | Localhost origins | Optional comma-separated exact page origins for signaling |
 
 Use different ports for separate worktrees. Camera/microphone permissions require localhost or

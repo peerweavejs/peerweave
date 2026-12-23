@@ -30,7 +30,7 @@ The application owns pairing, invitations, authentication, transport and renderi
 start their own call with a shared session ID and complementary roles. Start resolves after local
 initialization; subscribe to phase `active` to observe actual connectivity. Use `start(false)` for
 a data-only session, then create a data channel on at least one endpoint. Incoming signals can be
-buffered before start (maximum 256). The v1 peer envelope is extended with `kind: 'hangup'`.
+buffered before start (maximum 256) and are applied in arrival order. The v1 peer envelope is extended with `kind: 'hangup'`.
 
 Phases are `idle`, `starting`, `connecting`, `active`, `recovering`, `ending`, `ended` and `failed`.
 `getState()` returns a frozen snapshot containing native peer state, media-control flags and the

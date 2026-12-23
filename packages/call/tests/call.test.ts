@@ -52,6 +52,79 @@ it("buffers early signals, rejects stale sessions, and treats remote hangup as t
   await expect(call.receiveSignal(candidate)).rejects.toMatchObject({ code: "CLOSED" });
 });
 
+it("delivers signals in arrival order across pending capture and the buffered replay", async () => {
+  const peer = new FakePeer();
+  const media = captureFixture();
+  let grant = () => {};
+  const call = createCall({
+    sessionId: "session",
+    polite: true,
+    sendSignal: () => {},
+    peerFactory: () => peer,
+    mediaFactory: () =>
+      new Promise((resolve) => {
+        grant = () => resolve(media.capture);
+      }),
+  });
+  const candidate = (value: string | null) => ({
+    version: 1,
+    sessionId: "session",
+    kind: "candidate",
+    candidate: value === null ? null : { candidate: value },
+  });
+  const offer = {
+    version: 1,
+    sessionId: "session",
+    kind: "description",
+    description: { type: "offer", sdp: "offer" },
+  };
+  let release = () => {};
+  const applied = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const receive = peer.receiveSignal.bind(peer);
+  peer.receiveSignal = async (signal) => {
+    await receive(signal);
+    if ((signal as { kind: string }).kind === "description") await applied;
+  };
+  await call.receiveSignal(offer);
+  await call.receiveSignal(candidate("before-start"));
+  const started = call.start();
+  await call.receiveSignal(candidate("during-capture"));
+  grant();
+  await expect.poll(() => peer.received).toContainEqual(offer);
+  await call.receiveSignal(candidate("during-replay"));
+  await call.receiveSignal(candidate(null));
+  release();
+  await started;
+  await call.receiveSignal(candidate("after-start"));
+  expect(peer.received).toEqual([
+    offer,
+    candidate("before-start"),
+    candidate("during-capture"),
+    candidate("during-replay"),
+    candidate(null),
+    candidate("after-start"),
+  ]);
+  call.dispose();
+});
+
+it("does not hold signals for a pending capture when nothing was buffered", async () => {
+  const peer = new FakePeer();
+  const call = createCall({
+    sessionId: "session",
+    polite: true,
+    sendSignal: () => {},
+    peerFactory: () => peer,
+    mediaFactory: () => new Promise(() => {}),
+  });
+  const signal = { version: 1, sessionId: "session", kind: "candidate", candidate: null };
+  void call.start().catch(() => {});
+  await call.receiveSignal(signal);
+  expect(peer.received).toEqual([signal]);
+  call.dispose();
+});
+
 it("recovers transient disconnects with bounded ICE restarts and releases resources on exhaustion", async () => {
   const peer = new FakePeer();
   const media = captureFixture();

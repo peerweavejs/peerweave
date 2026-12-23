@@ -59,7 +59,7 @@ try {
     JSON.stringify({
       private: true,
       type: "module",
-      packageManager: "pnpm@12.11.2",
+      packageManager: expectedManager,
       dependencies: tarballs,
     }),
   );

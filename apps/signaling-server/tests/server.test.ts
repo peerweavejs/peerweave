@@ -95,6 +95,49 @@ it("rejects malformed joins and full rooms and gives re-paired clients a fresh s
     await server.close();
   }
 });
+it("discards signals that cross a peer's departure but still rejects sessions never held", async () => {
+  const server = await createSignalingServer({ port: 0 });
+  const a = client(server.url),
+    b = client(server.url),
+    c = client(server.url);
+  const signal = (sessionId: string, payload: unknown) =>
+    JSON.stringify({ kind: "signal", sessionId, payload });
+  try {
+    await Promise.all([a.open(), b.open(), c.open()]);
+    for (const peer of [a, b]) peer.socket.send(JSON.stringify({ kind: "join", room: "leave" }));
+    const original = await a.next("ready");
+    b.socket.close();
+    await a.next("peer-left");
+    // To the relay these are frames already in flight when the peer left, before and after re-pairing.
+    a.socket.send(signal(original.sessionId, "late-while-waiting"));
+    a.messages.length = 0;
+    c.socket.send(JSON.stringify({ kind: "join", room: "leave" }));
+    const repaired = await a.next("ready");
+    a.socket.send(signal(original.sessionId, "late-after-pairing"));
+    a.socket.send(signal(repaired.sessionId, "current"));
+    await c.next("signal");
+    expect(c.messages.filter((m) => (m as { kind: string }).kind === "signal")).toEqual([
+      { kind: "signal", sessionId: repaired.sessionId, payload: "current" },
+    ]);
+    a.socket.send(signal("never-issued", "bogus"));
+    a.socket.send("{");
+    // Replies are ordered: once the malformed frame is answered, every earlier rejection is visible.
+    await expect.poll(() => a.messages).toContainEqual({ kind: "error", code: "INVALID_MESSAGE" });
+    expect(a.messages.filter((m) => (m as { kind: string }).kind === "error")).toEqual([
+      { kind: "error", code: "SESSION_MISMATCH" },
+      { kind: "error", code: "INVALID_MESSAGE" },
+    ]);
+    // Another member's retired session is not this member's history.
+    c.socket.send(signal(original.sessionId, "foreign"));
+    await c.next("error");
+    expect(c.messages).toContainEqual({ kind: "error", code: "SESSION_MISMATCH" });
+  } finally {
+    a.socket.close();
+    b.socket.close();
+    c.socket.close();
+    await server.close();
+  }
+});
 it("provides metadata-only health and rejects unauthorized browser origins", async () => {
   const server = await createSignalingServer({ port: 0 });
   try {

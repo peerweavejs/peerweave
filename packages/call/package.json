@@ -22,7 +22,7 @@
   "dependencies": {
     "@peerweave/media": "workspace:^",
     "@peerweave/peer": "workspace:^",
-    "xstate": "5.33.2"
+    "xstate": "5.33.5"
   },
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",
