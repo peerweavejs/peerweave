@@ -1,6 +1,6 @@
 # Release procedure
 
-Status: the owner authorized publishing 0.1.0 on 2026-12-23, before the
+Status: 0.1.0 was published on 2026-12-23, before the
 [real-device and network checks](device-checks.md). Each later publication needs its own approval.
 
 ## How it works
@@ -39,7 +39,6 @@ Merge the workflow to `main` first. A new package needs steps 1 and 2 again; add
 
 1. Review `pnpm release:status`, then run `pnpm release:version` and review its diff. It sets the
    versions and changelogs from the Changesets, and updates `call` when `peer` or `media` changes.
-   0.1.0 is already set and needs no version step.
 2. Run `pnpm pack:release` to inspect the archives, and the
    [real-device and network checks](device-checks.md) where the change calls for them. Merge to `main`.
 3. On GitHub, open Actions, Release and choose Run workflow. The full checks run first. Then approve

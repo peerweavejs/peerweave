@@ -234,4 +234,9 @@ not been run.
 Publishing moved from a local command to a [staged release workflow](releasing.md). Tests cover which
 versions are staged, partial failures, the checks before a release is announced, and which jobs hold
 write access. The real npm client also ran the setup and staged the four archives against a local
-registry. The workflow has not run on GitHub yet, and npm's side is untested until the first release.
+registry.
+
+The workflow published 0.1.0 of all four packages the same day, from commit `abbead4`. npm serves
+archives identical to a local build of that commit, with verified signatures and provenance. A clean
+npm install type-checked, and two managed calls connected with audio and video both ways, then
+released their cameras, in Chromium and Firefox. The [device checks](device-checks.md) are still open.
