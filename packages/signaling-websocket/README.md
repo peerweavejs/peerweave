@@ -29,7 +29,8 @@ The wire protocol is JSON: client `{kind:'join',room}`; server `{kind:'waiting'}
 `{kind:'ready',sessionId,polite}`. Client/server signals use `{kind:'signal',sessionId,payload}`.
 Departure uses `{kind:'peer-left'}`; rejection uses `{kind:'error',code}`. Room names contain
 1–64 letters, digits, underscores or hyphens. Frames are bounded to 64 KiB and outgoing native
-backlog to 256 KiB. Session mismatches and malformed frames fail the channel. Connection opening
+backlog to 256 KiB. Session mismatches and malformed frames fail the channel. A relay must discard,
+not reject, signals for a session the sender held until its peer left: they may already be in flight. Connection opening
 has a 10-second deadline (`connectionTimeoutMs`); room waiting is deliberately indefinite.
 
 `SignalingError` retains its code and cause. Listener failures are isolated. `dispose()` is

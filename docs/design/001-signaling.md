@@ -59,4 +59,8 @@ creates a fresh readiness gate. This invitation behavior leaves the npm API unch
 
 The optional adapter implements the [reference WebSocket protocol](../../packages/signaling-websocket/README.md).
 The server caps rooms at two members and clients at 100, checks origins, limits frames to 64 KiB,
-rejects stale sessions and assigns a fresh ID on every re-pairing. It does not authenticate users.
+rejects unknown sessions and assigns a fresh ID on every re-pairing. It does not authenticate users.
+
+A signal can cross its peer's departure in flight, before the sender sees `peer-left`. The relay
+remembers up to 64 sessions each member has held and silently discards signals for them. It never
+delivers them, and a session the member never held still fails with `SESSION_MISMATCH`.
