@@ -196,3 +196,17 @@ is 18,688 gzip bytes. No test, assertion or deadline changed. The updated CI wor
 - Biome 2.6 formats Markdown by default. That formatter is disabled to preserve authored documents.
 - WebKit advertises mDNS `.local` host candidates. Its native contracts need a running Avahi daemon;
   without one, ICE stays `new` and four contracts time out, with old and new dependencies alike.
+
+## Signaling fixes and review follow-up (2026-12-23)
+
+- The relay rejected a signal that crossed its peer's departure, which closed the remaining
+  channel. It now discards signals for sessions the sender held. The survivor of a forced race
+  returned to `waiting` in 40 of 40 runs, previously none.
+- Signals received during capture or replay could overtake ones buffered before `start()`. They
+  are now applied in arrival order. See the [signaling contract](design/001-signaling.md).
+- Tunnel hostnames moved from source to `PEERWEAVE_ALLOWED_HOSTS`. Dependabot proposes weekly
+  updates, and completed plans 002–006 moved out of the active directory.
+
+Five cases were added. Four failed first for the expected reason; the fifth guards the existing
+behavior that signals reach the peer during capture when nothing is buffered. The full gate passed with 143 coverage cases, 18
+native contracts and nine demo cases across three engines, TURN and all mutations.
