@@ -1,7 +1,14 @@
 # @peerweave/peer
 
 A small, framework-independent wrapper over native browser WebRTC. No runtime dependencies.
-ES modules and TypeScript declarations are included. This package is currently an unpublished preview.
+ES modules and TypeScript declarations are included.
+
+```sh
+npm install @peerweave/peer
+```
+
+Preview release: a 0.x minor version may change the API. Tested with automated browsers, not yet on
+real iPhone or Mac Safari.
 
 ```ts
 import { createPeer } from '@peerweave/peer';

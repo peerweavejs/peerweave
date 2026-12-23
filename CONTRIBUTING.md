@@ -50,8 +50,8 @@ commands/results, compatibility implications and remaining risks. Keep unrelated
 Conventional subjects such as `fix:`, `feat:`, `docs:` and `test:` help reviewers scan history.
 A small change does not need a long design document; API/boundary changes should reference a decision.
 
-Package behavior changes should include a Changeset when they affect consumers. Manifests remain
-private; contributors should not publish packages, change release privacy or add registry credentials.
+Package behavior changes should include a Changeset when they affect consumers. Contributors
+should not publish packages, change which packages are public or add registry credentials.
 A maintainer reviews release scope and versioning through [releasing](docs/releasing.md).
 
 No CLA or signed-off-by requirement is currently configured. By submitting code, you agree to

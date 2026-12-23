@@ -2,7 +2,9 @@
 
 ## Supported scope
 
-This policy covers the current `main` branch of **peerweave**: framework packages and lightweight examples.
+This policy covers the latest npm version of each `@peerweave` package and the current `main` branch
+of **peerweave**. npm releases from 0.1.0 are built on GitHub Actions with provenance, which
+`npm audit signatures` verifies.
 The project is a preview; no LTS branch, historical-version support or response SLA is promised.
 Use the latest reviewed source and pinned dependency/image updates. Source availability does
 not mean every browser, device or deployment environment has been validated.

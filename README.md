@@ -8,7 +8,8 @@
 [![CI](https://github.com/peerweavejs/peerweave/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/peerweavejs/peerweave/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-ESM-3178c6)](https://www.typescriptlang.org/)
-[![Status: preview](https://img.shields.io/badge/status-unpublished_preview-orange)](docs/releasing.md)
+[![npm](https://img.shields.io/npm/v/@peerweave/call?label=npm)](https://www.npmjs.com/package/@peerweave/call)
+[![Status: preview](https://img.shields.io/badge/status-preview-orange)](docs/releasing.md)
 
 **Composable browser WebRTC: native peer primitives, owned media capture, and managed one-to-one calls.**
 Use the layer you need, keep native browser capabilities, and choose your own UI, signaling
@@ -38,11 +39,16 @@ mechanisms behind small APIs while leaving rendering, identity, rooms and infras
 | [`@peerweave/call`](packages/call/README.md) | Managed lifecycle, media controls, screen switching and bounded ICE recovery | Peer, media and private orchestration |
 | [`@peerweave/signaling-websocket`](packages/signaling-websocket/README.md) | Optional transport for the reference signaling protocol | None |
 
-The packages are implemented previews and **remain private and unpublished on npm**. Package
-READMEs describe their APIs; use local packed artifacts until a reviewed release is available.
-The [deployment example](https://github.com/peerweavejs/peerweave-deployment-example) demonstrates
-consumption of those artifacts without source aliases. The remaining [release criteria](docs/releasing.md)
-are the [real-device and network checks](docs/device-checks.md).
+Install the layer you need; `call` brings `peer` and `media` with it:
+
+```sh
+npm install @peerweave/call
+```
+
+These are preview releases: a 0.x minor version may change the API. They are tested with automated
+Chromium, Firefox and WebKit, but the [real-device and network checks](docs/device-checks.md) have not
+been run yet. The [deployment example](https://github.com/peerweavejs/peerweave-deployment-example)
+shows a complete self-hosted app.
 
 ## Quick start
 

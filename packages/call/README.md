@@ -1,7 +1,14 @@
 # @peerweave/call
 
 Managed one-to-one calls composed from the peer and media packages. Plain TypeScript methods,
-state objects and callbacks; no framework or orchestration API is required. Unpublished preview.
+state objects and callbacks; no framework or orchestration API is required.
+
+```sh
+npm install @peerweave/call
+```
+
+Preview release: a 0.x minor version may change the API. Tested with automated browsers, not yet on
+real iPhone or Mac Safari.
 
 ```ts
 import { createCall } from '@peerweave/call';

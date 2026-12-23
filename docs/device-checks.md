@@ -1,8 +1,8 @@
 # Real-device and network checks
 
 Status: not yet run. Automated tests use simulated cameras on Linux, so these checks cover what they
-cannot: real permission prompts, real Safari and real networks. Complete them before the first npm
-release, then record the results at the bottom.
+cannot: real permission prompts, real Safari and real networks. 0.1.0 was approved for npm without
+them. Record results at the bottom, and fix what they find in a later release.
 
 ## 1. Devices, with the demo
 

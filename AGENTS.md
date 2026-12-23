@@ -34,13 +34,13 @@ Peerweave is a pnpm workspace for composable browser WebRTC packages.
 - Maintain a short, current execution plan and record decisions alongside code.
 - Unit coverage has an 85% floor per production package, with 95% as the target.
 - Coverage of a starter slice does not establish readiness of unimplemented packages.
-- Keep packages private until their API, artifact, browser support, and release criteria are satisfied.
+- Publish to npm only with the owner's explicit approval for that version; keep the workspace and apps private.
 
 ## Current scope
 
 Peer, media, managed calls and the optional WebSocket adapter are implemented. The private demo
 and relay run together with `pnpm dev`. Use the active plan, quality record and release procedure
-for measured results and remaining external publication checks. Keep all packages private.
+for measured results and remaining external checks.
 
 The private demo is one vanilla TypeScript video-call page. Keep DOM bindings in `main.ts` and
 native call/signaling ownership in `session.ts`. Preserve permission readiness, cancellation and
@@ -51,4 +51,4 @@ consumer without source aliases. Use semantic native controls and compact layere
 - `pnpm test:turn` requires Linux/Docker; it tears down its own local Coturn container.
 - `pnpm release:status` previews Changeset releases; versioning and publication are separate.
 - [Deployment repository boundary](docs/deploying.md): production app and infrastructure ownership.
-- [Release procedure](docs/releasing.md) and [device checks](docs/device-checks.md): remaining work before npm.
+- [Release procedure](docs/releasing.md) and [device checks](docs/device-checks.md): publishing steps and tests still to run.

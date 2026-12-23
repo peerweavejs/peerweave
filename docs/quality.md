@@ -1,7 +1,7 @@
 # Quality status
 
-Measured locally on 2026-10-14. The package family is implemented; first npm publication remains
-subject to real-device and external-network validation.
+Measured locally on 2026-10-14. The package family is implemented. The owner approved the
+first npm publication before real-device and external-network validation.
 Deployment checks and later measurements are recorded below with their dates.
 
 | Package | Statements | Branches | Functions | Lines |
@@ -226,4 +226,12 @@ Reviewing the public API and rehearsing the release found four problems, now fix
 - The first release would have been 0.2.0, above a 0.1.0 entry that was never published. It is 0.1.0.
 
 The packed consumer check covers the first and a unit case covers the second; both failed before the
-fix. All packages remain private. The [device checks](device-checks.md) have not been run.
+fix. The owner approved publishing 0.1.0 without the [device checks](device-checks.md), which have
+not been run.
+
+## Release workflow (2026-12-23)
+
+Publishing moved from a local command to a [staged release workflow](releasing.md). Tests cover which
+versions are staged, partial failures, the checks before a release is announced, and which jobs hold
+write access. The real npm client also ran the setup and staged the four archives against a local
+registry. The workflow has not run on GitHub yet, and npm's side is untested until the first release.
