@@ -32,13 +32,13 @@
 @layer tokens {
   :root {
     color-scheme: light dark;
-    --ground: light-dark(#f4f1fa, #171421);
-    --surface: light-dark(#fff, #24202f);
-    --text: light-dark(#252035, #f4f0fa);
-    --muted: light-dark(#625a73, #bcb3cc);
-    --line: light-dark(#ded7eb, #494052);
-    --accent: light-dark(#6442aa, #c6aaff);
-    --on-accent: light-dark(#fff, #25163f);
+    --ground: light-dark(#f3f6fd, #0f1424);
+    --surface: light-dark(#fff, #182038);
+    --text: light-dark(#141b33, #eef2ff);
+    --muted: light-dark(#56607d, #b3bdd8);
+    --line: light-dark(#d8dff0, #37415f);
+    --accent: light-dark(#1b49c4, #a8c0ff);
+    --on-accent: light-dark(#fff, #141b33);
     --danger: light-dark(#a62d46, #ffa6b5);
     --radius: 1.25rem;
   }
@@ -182,6 +182,9 @@
     padding: 0.5rem;
   }
   .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     font-weight: 750;
     text-decoration: none;
   }
@@ -208,8 +211,8 @@
     position: relative;
     overflow: hidden;
     border-radius: 0.8rem;
-    background: #181324;
-    color: #d5c9e8;
+    background: #101628;
+    color: #cbd5f0;
   }
   video {
     display: block;

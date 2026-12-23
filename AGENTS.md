@@ -10,6 +10,7 @@ Peerweave is a pnpm workspace for composable browser WebRTC packages.
 - [Testing](docs/testing.md): test-first loop, coverage, native browser contracts.
 - [Reliability](docs/reliability.md): cancellation, recovery, signaling assumptions.
 - [Quality status](docs/quality.md): measured progress and remaining work.
+- [Brand](docs/brand/README.md): logo files, colours and small-size rules.
 - [Minimal demo](apps/demo/README.md) and [demo decision](docs/exec-plans/completed/008-minimal-demo.md).
 
 ## Commands
