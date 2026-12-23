@@ -126,6 +126,12 @@ try {
   const errors = [];
   for (const page of [a, b]) page.on("pageerror", (error) => errors.push(error.message));
   await Promise.all([a.goto(url), b.goto(url)]);
+  const icon = await a.evaluate(async () => {
+    const link = document.querySelector('link[rel="icon"]');
+    const response = link && (await fetch(link.href));
+    return response && `${response.status} ${response.headers.get("content-type")}`;
+  });
+  assert.equal(icon, "200 image/svg+xml", "The page icon must load");
   for (const page of [a, b]) {
     await page.getByLabel("Room", { exact: true }).fill("packed-consumer");
     await page.getByRole("button", { name: "Join room", exact: true }).click();

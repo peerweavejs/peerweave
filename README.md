@@ -1,4 +1,9 @@
-# Peerweave
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
+    <img src="docs/brand/logo-light.svg" alt="Peerweave" width="340">
+  </picture>
+</h1>
 
 [![CI](https://github.com/peerweavejs/peerweave/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/peerweavejs/peerweave/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
