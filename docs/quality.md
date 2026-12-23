@@ -1,7 +1,7 @@
 # Quality status
 
 Measured locally on 2026-10-14. The package family is implemented; first npm publication remains
-subject to scope ownership, API review and real-device/external-network validation.
+subject to real-device and external-network validation.
 Deployment checks and later measurements are recorded below with their dates.
 
 | Package | Statements | Branches | Functions | Lines |
@@ -76,7 +76,7 @@ are generated under `coverage` and `.artifacts`.
 The implemented managed call API supports one camera/microphone and screen video. Production
 authentication and invitation services, SFU rooms, system-audio mixing and framework bindings are
 outside this preview. The support example supplies application invitation logic for a local relay.
-Scope ownership, actual Safari/device verification and restrictive-network TURN/TLS
+Actual Safari/device verification and restrictive-network TURN/TLS
 checks remain in [the release procedure](releasing.md) and [the plan](exec-plans/active/001-foundation.md).
 
 ## Container deployment verification (2026-10-15)
@@ -191,7 +191,7 @@ exclusions were removed and Vite 8.4.5 and Biome 2.6.12 were left for a later up
 Before and after the update, 138 coverage cases passed with overall totals unchanged. Afterward,
 18 native contracts and nine demo cases passed across the three engines on Node 24.24.0, along with
 types, lint, packed consumers, size budgets, UDP/TCP TURN and all three mutations. The call bundle
-is 18,688 gzip bytes. No test, assertion or deadline changed. The updated CI workflow has not run.
+is 18,688 gzip bytes. No test, assertion or deadline changed. CI passed on the merged update.
 
 - Biome 2.6 formats Markdown by default. That formatter is disabled to preserve authored documents.
 - WebKit advertises mDNS `.local` host candidates. Its native contracts need a running Avahi daemon;
@@ -213,3 +213,17 @@ native contracts and nine demo cases across three engines, TURN and all mutation
 
 The relay's memory of 64 past sessions per member now has its own case. It fails if the limit is
 63 or 65, or if the newest session is forgotten instead of the oldest.
+
+## Release review (2026-12-23)
+
+Reviewing the public API and rehearsing the release found four problems, now fixed:
+
+- Peer `error` events were typed as `Error`, so `error.code` did not compile. They are `PeerError`.
+- Screen capture on a browser without it reported `ACQUISITION_FAILED`, the same as a declined
+  prompt. It now reports `UNAVAILABLE`.
+- `pnpm release:version` always failed, because Changesets ran Biome by a name pnpm does not know.
+  Its formatter is off; Markdown formatting was already disabled here.
+- The first release would have been 0.2.0, above a 0.1.0 entry that was never published. It is 0.1.0.
+
+The packed consumer check covers the first and a unit case covers the second; both failed before the
+fix. All packages remain private. The [device checks](device-checks.md) have not been run.

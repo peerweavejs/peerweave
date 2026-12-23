@@ -5,6 +5,9 @@
   "description": "Native WebRTC negotiation and connection lifecycle primitives.",
   "type": "module",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
   "files": [
     "dist",

@@ -32,6 +32,10 @@ initialization; subscribe to phase `active` to observe actual connectivity. Use 
 a data-only session, then create a data channel on at least one endpoint. Incoming signals can be
 buffered before start (maximum 256) and are applied in arrival order. The v1 peer envelope is extended with `kind: 'hangup'`.
 
+`receiveSignal()` rejects with `CallError` for a wrong session, an ended call or a full buffer. It
+passes through `InvalidSignalError` for a malformed signal and `PeerError` for one the connection
+could not apply; both come from `@peerweave/peer`. Every one of them has a `code`.
+
 Phases are `idle`, `starting`, `connecting`, `active`, `recovering`, `ending`, `ended` and `failed`.
 `getState()` returns a frozen snapshot containing native peer state, media-control flags and the
 last terminal error. `subscribe()` immediately delivers a snapshot and returns an unsubscribe.

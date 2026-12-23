@@ -12,7 +12,7 @@ agent map, local design knowledge, executable checks, and explicit progress.
 
 ## Decisions
 
-- Family name: Peerweave, accepted by the user. Scope: `@peerweave`, pending registry ownership.
+- Family name: Peerweave, accepted by the user. Scope: `@peerweave`, owned on npm.
 - pnpm workspace, shared lockfile, exact current stable direct dependencies.
 - ESM-first packages with TypeScript declarations and explicit exports.
 - Independent peer/media packages; call depends on their public contracts.
@@ -67,12 +67,13 @@ Exit: managed sessions release owned resources and preserve caller-owned resourc
 
 ## Milestone 4: release readiness
 
-- [ ] Own the npm scope and confirm final package names.
+- [x] Own the npm scope and confirm final package names.
 - [x] Decide supported browser and consumer TypeScript ranges; validate fixtures.
 - [x] Validate actual fresh installs of all packed transitive dependencies.
 - [x] Measure consumer bundle size, including runtime dependencies.
 - [x] Controlled local TURN UDP/TCP, ICE restart and documented device/network release procedure.
-- [ ] Record actual Safari/device and separate/restricted-network TURN/TLS verification.
+- [ ] Record actual Safari/device and separate/restricted-network TURN/TLS verification in
+  [device checks](../../device-checks.md).
 - [x] Per-package changelogs, release intents, dependency-compatible version propagation.
 - [x] Consumer documentation, examples, API stability review, and license/artifact checks.
 

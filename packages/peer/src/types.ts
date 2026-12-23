@@ -1,3 +1,5 @@
+import type { PeerError } from "./errors.js";
+
 /** Wire messages belong to one application-provided, shared session. */
 export type SignalMessage = {
   readonly version: 1;
@@ -31,7 +33,7 @@ export interface PeerOptions {
 export interface PeerEvents {
   readonly track: RTCTrackEvent;
   readonly datachannel: RTCDataChannelEvent;
-  readonly error: Error;
+  readonly error: PeerError;
 }
 
 export interface Peer {

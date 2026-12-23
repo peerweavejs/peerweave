@@ -5,6 +5,9 @@
   "description": "Managed one-to-one sessions composed from Peerweave peer and media packages.",
   "type": "module",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
   "files": [
     "dist",

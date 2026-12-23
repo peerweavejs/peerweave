@@ -1,6 +1,8 @@
-import { expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import { captureMedia, captureScreen, enumerateDevices } from "../src/index.js";
 import type { MediaPlatform } from "../src/types.js";
+
+afterEach(() => vi.unstubAllGlobals());
 
 export function mediaFixture() {
   const track = Object.assign(new EventTarget(), {
@@ -156,4 +158,15 @@ it("retains ownership of removed acquired tracks and preserves tracks added by t
   expect(acquired.track.stops).toBe(1);
   expect(borrowed.track.stops).toBe(0);
   borrowed.track.stop();
+});
+
+it("reports missing screen capture as unavailable, unlike a declined prompt", async () => {
+  vi.stubGlobal("navigator", { mediaDevices: { getUserMedia: async () => {} } });
+  await expect(captureScreen()).rejects.toMatchObject({
+    code: "UNAVAILABLE",
+    operation: "getDisplayMedia",
+  });
+  const cause = new DOMException("Denied", "NotAllowedError");
+  vi.stubGlobal("navigator", { mediaDevices: { getDisplayMedia: () => Promise.reject(cause) } });
+  await expect(captureScreen()).rejects.toMatchObject({ code: "ACQUISITION_FAILED", cause });
 });

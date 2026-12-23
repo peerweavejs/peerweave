@@ -1,5 +1,5 @@
 import type { MediaCapture } from "@peerweave/media";
-import type { Peer, PeerEvents, PeerState } from "@peerweave/peer";
+import type { Peer, PeerError, PeerEvents, PeerState } from "@peerweave/peer";
 export class FakePeer implements Peer {
   state: PeerState = {
     closed: false,
@@ -12,7 +12,7 @@ export class FakePeer implements Peer {
   listeners: { [K in keyof PeerEvents]: Set<(v: PeerEvents[K]) => void> } = {
     track: new Set<(v: RTCTrackEvent) => void>(),
     datachannel: new Set<(v: RTCDataChannelEvent) => void>(),
-    error: new Set<(v: Error) => void>(),
+    error: new Set<(v: PeerError) => void>(),
   };
   closes = 0;
   restarts = 0;

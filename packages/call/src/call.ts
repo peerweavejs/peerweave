@@ -222,7 +222,7 @@ export function createCall(options: CallOptions): Call {
           peer.on("track", (v) => emit("track", v)),
           peer.on("datachannel", (v) => emit("datachannel", v)),
           peer.on("error", (cause) => {
-            if ("code" in cause && cause.code === "LISTENER_FAILED")
+            if (cause.code === "LISTENER_FAILED")
               emit("error", new CallError("LISTENER_FAILED", "peer", cause));
             else fail(new CallError("SIGNALING_FAILED", "peer", cause));
           }),

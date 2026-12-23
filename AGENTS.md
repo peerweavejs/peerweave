@@ -51,4 +51,4 @@ consumer without source aliases. Use semantic native controls and compact layere
 - `pnpm test:turn` requires Linux/Docker; it tears down its own local Coturn container.
 - `pnpm release:status` previews Changeset releases; versioning and publication are separate.
 - [Deployment repository boundary](docs/deploying.md): production app and infrastructure ownership.
-- [Release procedure](docs/releasing.md) records scope ownership and real-device requirements.
+- [Release procedure](docs/releasing.md) and [device checks](docs/device-checks.md): remaining work before npm.
