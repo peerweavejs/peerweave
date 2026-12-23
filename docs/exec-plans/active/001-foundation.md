@@ -20,6 +20,7 @@ agent map, local design knowledge, executable checks, and explicit progress.
 - Supplied tracks are borrowed; captured tracks are owned by capture handles.
 - Library imports are inert and safe in server-side tooling.
 - Publishing is an explicit action. The owner approved 0.1.0 on 2026-12-23 before the device checks.
+- npm trusts one workflow, only to stage; the owner approves each version. See [releasing](../../releasing.md).
 
 ## Milestone 0: foundation (complete)
 

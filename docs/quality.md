@@ -228,3 +228,10 @@ Reviewing the public API and rehearsing the release found four problems, now fix
 The packed consumer check covers the first and a unit case covers the second; both failed before the
 fix. The owner approved publishing 0.1.0 without the [device checks](device-checks.md), which have
 not been run.
+
+## Release workflow (2026-12-23)
+
+Publishing moved from a local command to a [staged release workflow](releasing.md). Tests cover which
+versions are staged, partial failures, the checks before a release is announced, and which jobs hold
+write access. The real npm client also ran the setup and staged the four archives against a local
+registry. The workflow has not run on GitHub yet, and npm's side is untested until the first release.
