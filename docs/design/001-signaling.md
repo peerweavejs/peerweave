@@ -46,7 +46,8 @@ decodes JSON before passing the result to it.
 
 Call adds `{version:1,sessionId,kind:"hangup"}`. Local disposal does not send it; hangup does.
 Pairing, invitations and authentication are application responsibilities. Signals before start
-are bounded and buffered. Ended calls accept repeated matching hangup idempotently.
+are bounded, buffered and applied in arrival order: later signals queue behind them until capture
+and replay finish. With nothing buffered, signals reach the peer during capture. Ended calls accept repeated matching hangup idempotently.
 
 The private demo adds an application message `{version:1,sessionId,kind:"demo-ready"}`.
 Each participant sends it only after pressing Start and completing local capture, or selecting
