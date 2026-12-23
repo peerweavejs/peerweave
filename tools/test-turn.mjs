@@ -5,9 +5,9 @@ import { connect } from "node:net";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 
-// Coturn 4.18.0-r0, pinned to the verified image digest.
+// Coturn 4.19.2-r0, pinned to the verified image digest.
 const image =
-  "coturn/coturn@sha256:bbefd3e1fdfdc0d58770fe01b581fd8b00d9f3a5580d00acb77cf719a6bc78e3";
+  "coturn/coturn@sha256:ccdbc51e6f072130b0fc9eebda21f8d026d0a25581746c52557e887818011a3f";
 const name = `peerweave-turn-${randomUUID()}`,
   credential = randomUUID();
 let vite,

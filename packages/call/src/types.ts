@@ -2,17 +2,9 @@ import type { CaptureOptions, MediaCapture } from "@peerweave/media";
 import type { Peer, PeerOptions, PeerState, SignalMessage } from "@peerweave/peer";
 import type { CallError } from "./errors.js";
 export type CallPhase =
-  | "idle"
-  | "starting"
-  | "connecting"
-  | "active"
-  | "recovering"
-  | "ending"
-  | "ended"
-  | "failed";
+  "idle" | "starting" | "connecting" | "active" | "recovering" | "ending" | "ended" | "failed";
 export type CallSignal =
-  | SignalMessage
-  | { readonly version: 1; readonly sessionId: string; readonly kind: "hangup" };
+  SignalMessage | { readonly version: 1; readonly sessionId: string; readonly kind: "hangup" };
 export interface CallState {
   readonly phase: CallPhase;
   readonly peer: PeerState | null;

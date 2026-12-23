@@ -48,7 +48,7 @@ gzip budgets: peer 6 kB, media 2.5 kB, call 22 kB, signaling 4 kB. Results are w
 forces `iceTransportPolicy:'relay'`, verifies UDP and TCP relay data exchange and ICE restart,
 checks the selected candidate is a relay, and tears down everything in `finally`. It requires
 Linux host networking/Docker and reserves local port 34780 plus relay ports 49600–49700. The
-image is [Coturn 4.18.0-r0](https://github.com/coturn/coturn/releases/tag/docker/4.18.0-r0), pinned by digest.
+image is [Coturn 4.19.2-r0](https://github.com/coturn/coturn/releases/tag/docker/4.19.2-r0), pinned by digest.
 This is a controlled test fixture, not a production relay configuration.
 
 The reference signaling server binds localhost, bounds client count/frame size and checks browser
