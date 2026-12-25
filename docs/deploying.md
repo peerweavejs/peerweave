@@ -11,11 +11,10 @@ regressions, deployment guides and application/infrastructure CI.
 Its canonical GitHub home is `peerweavejs/peerweave-deployment-example`.
 Start with that repo's `README.md`, `AGENTS.md` and `docs/webrtc-production.md`.
 
-That app consumes packed public package exports with checksummed provenance. It does not
-import this workspace's source tree. Framework packages remain private until their own release
-criteria and publication authorization are satisfied. The richer UI has one owner in that app;
-this repo's small video page demonstrates the core API. Future app requirements do not
-automatically expand the framework's scope.
+That app installs the published `@peerweave/*` packages from npm at exact versions. It does not
+import this workspace's source tree, so it gets a framework change only after that change is
+[released](releasing.md). The richer UI has one owner in that app; this repo's small video page
+demonstrates the core API. Future app requirements do not automatically expand the framework's scope.
 
 Plans 004 and 005 record the original deployment work. Their production assets and tests now
 live in the separate application repository. Their earlier verification logs are historical.
