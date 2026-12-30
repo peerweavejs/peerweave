@@ -33,7 +33,7 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.6",
     "@axe-core/playwright": "4.14.1",
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@changesets/cli": "3.2.0",
     "@types/node": "26.6.12",
     "@vitest/browser-playwright": "5.1.2",
@@ -41,7 +41,7 @@
     "playwright": "1.66.1",
     "publint": "0.3.25",
     "typescript": "7.1.2",
-    "vite": "8.4.4",
+    "vite": "8.4.6",
     "vitest": "5.1.2"
   },
   "description": "Composable, framework-independent browser WebRTC packages for peers, media capture, managed calls and optional WebSocket signaling.",
